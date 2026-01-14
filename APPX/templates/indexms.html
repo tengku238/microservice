@@ -1,0 +1,81 @@
+{% extends "layout.html" %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h2 class="fw-bold">Microservice: {{ servermana }}</h2>
+        <span class="badge {{ 'bg-success' if DB=='DB-A' else 'bg-warning text-dark' }}">
+            <i class="bi bi-database-fill"></i> {{ DB }} Connected
+        </span>
+    </div>
+
+    {# HANYA TAMPILKAN TOMBOL ADD JIKA DI SITE A (DB-A) #}
+    {% if DB == 'DB-A' %}
+    <a href="{{ url_for('createcar', ms_name=servermana.lower()) }}" class="btn btn-primary shadow-sm">
+        <i class="bi bi-plus-lg"></i> Add New Car
+    </a>
+    {% else %}
+    <div class="text-end">
+        <button class="btn btn-secondary shadow-sm" disabled>
+            <i class="bi bi-lock-fill"></i> Read Only (Replica)
+        </button>
+        <div class="small text-muted mt-1">Data dikelola oleh MS1/MS2</div>
+    </div>
+    {% endif %}
+</div>
+
+<div class="card card-custom p-0 overflow-hidden">
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+            <thead class="bg-light">
+                <tr>
+                    <th class="ps-4">ID</th>
+                    <th>Car Name</th>
+                    <th>Brand</th>
+                    <th>Model</th>
+                    <th>Price</th>
+                    <th class="text-center">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for car in rows %}
+                <tr>
+                    <td class="ps-4 fw-bold text-secondary">#{{ car.id }}</td>
+                    <td class="fw-bold">{{ car.carname }}</td>
+                    <td><span class="badge bg-secondary">{{ car.carbrand }}</span></td>
+                    <td>{{ car.carmodel }}</td>
+                    <td class="text-success fw-bold">${{ car.carprice }}</td>
+                    <td class="text-center">
+                        <a href="{{ url_for('readcar', ms_name=servermana.lower(), car_id=car.id) }}" 
+                           class="btn btn-sm btn-outline-info" title="View Details">
+                            <i class="bi bi-eye"></i>
+                        </a>
+                        
+                        {% if DB == 'DB-A' %}
+                            <a href="{{ url_for('updatecar', ms_name=servermana.lower(), car_id=car.id) }}" 
+                               class="btn btn-sm btn-outline-warning" title="Edit">
+                                <i class="bi bi-pencil"></i>
+                            </a>
+                            <a href="{{ url_for('deletecar', ms_name=servermana.lower(), car_id=car.id) }}" 
+                               class="btn btn-sm btn-outline-danger" title="Delete">
+                                <i class="bi bi-trash"></i>
+                            </a>
+                        {% else %}
+                            <span class="badge bg-light text-muted border ms-1" title="Editing Disabled">
+                                <i class="bi bi-lock-fill"></i> Locked
+                            </span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="6" class="text-center py-5 text-muted">
+                        <i class="bi bi-inbox display-4 d-block mb-2"></i>
+                        No data available in this microservice.
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

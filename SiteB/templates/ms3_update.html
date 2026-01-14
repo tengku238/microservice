@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Update Car</title>
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+</head>
+
+<body class="p-5">
+
+<h2>Update Car Data</h2>
+
+<form method="POST">
+
+    <label>Name</label>
+    <input class="form-control" name="carname" value="{{ row.carname }}">
+
+    <label>Brand</label>
+    <input class="form-control" name="carbrand" value="{{ row.carbrand }}">
+
+    <label>Model</label>
+    <input class="form-control" name="carmodel" value="{{ row.carmodel }}">
+
+    <label>Price</label>
+    <input class="form-control" name="carprice" value="{{ row.carprice }}">
+
+    <label>Description</label>
+    <textarea class="form-control" name="description">{{ row.description }}</textarea>
+
+    <button class="btn btn-warning mt-3">Update</button>
+</form>
+
+</body>
+</html>
